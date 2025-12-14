@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:14-alpine
+    container_name: task_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: task_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: task_api
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - DSN=host=db port=5432 user=postgres password=password dbname=task_db sslmode=disable timezone=UTC connect_timeout=5
+      - JWT_SECRET=your-secret-key-change-in-production
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  pgdata:

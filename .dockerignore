@@ -1,0 +1,27 @@
+# Binaries
+bin/
+api
+
+# Dependencies
+vendor/
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+
+# Environment variables
+.env
+
+# Git
+.git/
+.gitignore
+
+# IDE specifics
+.vscode/
+.idea/
+
+# Mac OS
+.DS_Store
+
+# Logs
+*.log
